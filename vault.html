@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vault</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="nav-name" href="./">yell0w0</a>
+      <div class="nav-links">
+        <a href="./#projects">projects</a>
+        <a href="./#contact">contact</a>
+        <a href="vault.html" aria-current="page">vault</a>
+      </div>
+      <a class="nav-pigeon" href="pigeon.html" aria-label="pigeon-cli project" title="pigeon-cli"><canvas data-pigeon="nav"></canvas></a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- 1. The chessboard: used to unlock, and to set a new position -->
+    <section id="lock-view" style="margin-top:0">
+      <div class="toolbar"><h1 id="board-title">Vault</h1></div>
+      <p id="board-hint" class="hint">Play your secret moves, then press Unlock.</p>
+
+      <div id="board" class="board" aria-label="Chessboard"></div>
+      <p id="move-count" class="move-count" aria-live="polite">No moves yet</p>
+
+      <div class="controls">
+        <button type="button" id="undo-btn">Undo</button>
+        <button type="button" id="reset-btn">Reset</button>
+        <button type="button" id="cancel-btn" hidden>Cancel</button>
+        <button type="button" id="primary-btn" class="primary">Unlock</button>
+      </div>
+      <p id="lock-status" class="status" role="status"></p>
+
+      <details id="more" class="more">
+        <summary>More options</summary>
+        <div class="more-body">
+          <button type="button" id="create-btn">Create a new vault</button>
+          <button type="button" id="open-file-btn">Open a vault file from this device…</button>
+          <input type="file" id="open-file-input" accept=".json,application/json" hidden>
+          <p class="hint small">Opening a file is handy when testing locally, before the site is online.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. The decrypted content -->
+    <section id="content-view" style="margin-top:0" hidden>
+      <div class="toolbar">
+        <h1>Vault</h1>
+        <div class="toolbar-buttons">
+          <button type="button" id="edit-btn">Edit</button>
+          <button type="button" id="lock-btn" class="primary">Lock</button>
+        </div>
+      </div>
+      <div id="save-notice" class="notice" hidden></div>
+      <article id="notes" class="notes"></article>
+      <div id="attachments-wrap" hidden>
+        <h2 class="label" style="margin-top:32px">files</h2>
+        <ul id="attachments" class="attachments"></ul>
+      </div>
+      <p id="updated" class="hint small"></p>
+    </section>
+
+    <!-- 3. The editor -->
+    <section id="edit-view" style="margin-top:0" hidden>
+      <div class="toolbar"><h1>Edit vault</h1></div>
+      <p id="edit-notice" class="notice" hidden></p>
+
+      <label for="notes-input" class="field-label">Notes <span class="hint small">(Markdown: # heading, **bold**, *italic*, - lists, [link](https://…), `code`)</span></label>
+      <textarea id="notes-input" rows="14" spellcheck="true"></textarea>
+
+      <div class="field-label">Files</div>
+      <ul id="edit-files" class="attachments"></ul>
+      <button type="button" id="add-files-btn">Add files…</button>
+      <input type="file" id="add-files-input" multiple hidden>
+      <p id="size-info" class="hint small"></p>
+
+      <div class="controls end">
+        <button type="button" id="change-pos-btn">Change position</button>
+        <button type="button" id="edit-cancel-btn">Cancel</button>
+        <button type="button" id="save-btn" class="primary">Encrypt &amp; download vault.json</button>
+      </div>
+      <p id="edit-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Everything here is encrypted. Your browser decrypts it locally; nothing is sent anywhere.
+  </footer>
+
+  <script src="assets/pigeon-frames.js"></script>
+  <script src="assets/pigeon.js"></script>
+  <script src="assets/board.js"></script>
+  <script src="assets/vault-crypto.js"></script>
+  <script src="assets/markdown.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -3,96 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>my-website</title>
-  <meta name="robots" content="noindex">
+  <title>yell0w0</title>
+  <meta name="description" content="Projects by yell0w0.">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <h1>my-website</h1>
-    <p class="lede">A small corner of the internet. Most of it is locked behind a chessboard.</p>
-  </header>
-
-  <main>
-    <!-- 1. The chessboard: used to unlock, and to set a new position -->
-    <section id="lock-view" class="panel">
-      <h2 id="board-title">Private area</h2>
-      <p id="board-hint" class="hint">Play your secret moves, then press Unlock.</p>
-
-      <div id="board" class="board" aria-label="Chessboard"></div>
-
-      <p id="move-count" class="move-count" aria-live="polite">No moves yet</p>
-
-      <div class="controls">
-        <button type="button" id="undo-btn">Undo</button>
-        <button type="button" id="reset-btn">Reset</button>
-        <button type="button" id="cancel-btn" hidden>Cancel</button>
-        <button type="button" id="primary-btn" class="primary">Unlock</button>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="nav-name" href="./">yell0w0</a>
+      <div class="nav-links">
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+        <a href="vault.html">vault</a>
       </div>
+      <a class="nav-pigeon" href="pigeon.html" aria-label="pigeon-cli project" title="pigeon-cli"><canvas data-pigeon="nav"></canvas></a>
+    </div>
+  </nav>
 
-      <p id="lock-status" class="status" role="status"></p>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Hi, I'm yell0w0.</h1>
+      <p>I make small tools and odd little things for the terminal and the web.</p>
+    </div>
 
-      <details id="more" class="more">
-        <summary>More options</summary>
-        <div class="more-body">
-          <button type="button" id="create-btn">Create a new vault</button>
-          <button type="button" id="open-file-btn">Open a vault file from this device…</button>
-          <input type="file" id="open-file-input" accept=".json,application/json" hidden>
-          <p class="hint small">Opening a file is handy when testing locally, before the site is online.</p>
-        </div>
-      </details>
+    <section id="projects">
+      <h2 class="label">projects</h2>
+      <ul class="list">
+        <li>
+          <a class="row" href="pigeon.html">
+            <span>
+              <span class="row-title">pigeon-cli</span>
+              <span class="row-desc">An 8-bit pigeon that lives in the header of the pi coding agent.</span>
+            </span>
+            <span class="row-meta">TypeScript</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://github.com/yell0w0/website">
+            <span>
+              <span class="row-title">this website</span>
+              <span class="row-desc">A static site with a vault you unlock by playing chess moves. Encrypted in the browser.</span>
+            </span>
+            <span class="row-meta">HTML / JS</span>
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <!-- 2. The decrypted content -->
-    <section id="content-view" class="panel" hidden>
-      <div class="toolbar">
-        <h2>Private area</h2>
-        <div class="toolbar-buttons">
-          <button type="button" id="edit-btn">Edit</button>
-          <button type="button" id="lock-btn" class="primary">Lock</button>
-        </div>
-      </div>
-      <div id="save-notice" class="notice" hidden></div>
-      <article id="notes" class="notes"></article>
-      <div id="attachments-wrap" hidden>
-        <h3>Files</h3>
-        <ul id="attachments" class="attachments"></ul>
-      </div>
-      <p id="updated" class="hint small"></p>
-    </section>
-
-    <!-- 3. The editor -->
-    <section id="edit-view" class="panel" hidden>
-      <div class="toolbar">
-        <h2>Edit private area</h2>
-      </div>
-      <p id="edit-notice" class="notice" hidden></p>
-
-      <label for="notes-input" class="label">Notes <span class="hint small">(Markdown: # heading, **bold**, *italic*, - lists, [link](https://…), `code`)</span></label>
-      <textarea id="notes-input" rows="14" spellcheck="true"></textarea>
-
-      <div class="label">Files</div>
-      <ul id="edit-files" class="attachments"></ul>
-      <button type="button" id="add-files-btn">Add files…</button>
-      <input type="file" id="add-files-input" multiple hidden>
-      <p id="size-info" class="hint small"></p>
-
-      <div class="controls end">
-        <button type="button" id="change-pos-btn">Change position</button>
-        <button type="button" id="edit-cancel-btn">Cancel</button>
-        <button type="button" id="save-btn" class="primary">Encrypt &amp; download vault.json</button>
-      </div>
-      <p id="edit-status" class="status" role="status"></p>
+    <section id="contact" class="contact">
+      <h2 class="label">contact</h2>
+      <p>The best way to reach me is on GitHub: <a href="https://github.com/yell0w0">github.com/yell0w0</a></p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Everything private on this site is encrypted. Your browser decrypts it locally; nothing is sent anywhere.</p>
+  <footer class="wrap">
+    <a href="https://github.com/yell0w0/website">source</a>
   </footer>
 
-  <script src="assets/board.js"></script>
-  <script src="assets/vault-crypto.js"></script>
-  <script src="assets/markdown.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/pigeon-frames.js"></script>
+  <script src="assets/pigeon.js"></script>
 </body>
 </html>

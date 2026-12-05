@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pigeon-cli</title>
+  <meta name="description" content="An 8-bit pigeon for the header of the pi coding agent.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="nav-name" href="./">yell0w0</a>
+      <div class="nav-links">
+        <a href="./#projects">projects</a>
+        <a href="./#contact">contact</a>
+        <a href="vault.html">vault</a>
+      </div>
+      <a class="nav-pigeon" href="pigeon.html" aria-label="pigeon-cli project" aria-current="page" title="pigeon-cli"><canvas data-pigeon="nav"></canvas></a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="stage" aria-hidden="true"><canvas data-pigeon="hero"></canvas></div>
+    <div class="stage-controls">
+      <button type="button" class="mono" data-pigeon-play="fly">/fly</button>
+      <button type="button" class="mono" data-pigeon-play="clean">/clean</button>
+      <button type="button" class="mono" data-pigeon-play="peck">peck</button>
+      <button type="button" class="mono" data-pigeon-play="curious">look</button>
+    </div>
+
+    <div class="project-head">
+      <h1>pigeon-cli</h1>
+      <p>A pigeon-themed harness for <a href="https://github.com/badlogic/pi-mono">pi</a>, the coding agent. A small pixel pigeon lives in the header, looks around, pecks at seeds, and flies when you ask it to.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/yell0w0/pigeon-cli">View on GitHub</a>
+        <a class="button" href="#install">Install</a>
+      </div>
+    </div>
+
+    <section class="prose">
+      <h2 class="label">what it does</h2>
+      <ul>
+        <li><strong>8-bit pigeon header.</strong> Replaces pi's start-up logo with an 18×6 pixel-art pigeon. It's a tiny 3D model drawn as pixels, so every move has real depth.</li>
+        <li><strong>Flies in and idles.</strong> It swoops in on start-up, then every 9 to 20 seconds it pecks, blinks, bobs, ruffles its feathers or cocks its head at you.</li>
+        <li><strong>Seed loader.</strong> While the agent works, the three seeds become a loading animation. When it's done, fresh seeds appear to peck.</li>
+        <li><strong><code>/fly</code> and <code>/clean</code>.</strong> Ask it to take a lap across the header, or to have a preen.</li>
+        <li><strong>A matching <code>pigeon</code> theme</strong> for the rest of pi, in the same colours.</li>
+      </ul>
+    </section>
+
+    <section id="install" class="prose">
+      <h2 class="label">install</h2>
+      <p>With <a href="https://github.com/badlogic/pi-mono">pi</a> installed:</p>
+      <div class="code"><pre><code>pi install git:github.com/yell0w0/pigeon-cli</code></pre><button type="button">Copy</button></div>
+      <p>Then pick the theme with <code>/settings</code>. To try it once without installing:</p>
+      <div class="code"><pre><code>pi -e git:github.com/yell0w0/pigeon-cli</code></pre><button type="button">Copy</button></div>
+      <p class="muted">Set <code>PIGEON_STILL=1</code> to keep the pigeon still, or <code>PIGEON_SCROLL=1</code> to let it scroll away with the chat. MIT licensed.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="./">← home</a>
+  </footer>
+
+  <script src="assets/pigeon-frames.js"></script>
+  <script src="assets/pigeon.js"></script>
+</body>
+</html>
