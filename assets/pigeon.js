@@ -13,10 +13,8 @@
   if (!P) return;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The pigeon always sits on pigeon-cli's dark grey (#1e2028), where its
-  // near-black outline would vanish, so the outline is lifted a little.
-  var OUTLINE = '#5b6274';
-  function colour(ch) { return ch === 'K' ? OUTLINE : P.palette[ch]; }
+  // Colours exactly as in pigeon-cli (extensions/pigeon/sprite.ts PALETTE).
+  function colour(ch) { return P.palette[ch]; }
 
   var IDLE = ['blink', 'glance', 'bob', 'peck', 'ruffle', 'curious', 'look', 'stare', 'blink', 'peck'];
 
