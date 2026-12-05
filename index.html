@@ -3,61 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>yell0w0</title>
-  <meta name="description" content="Projects by yell0w0.">
+  <title>Thomas McGill</title>
+  <meta name="description" content="Thomas McGill: developer tools, terminal toys and small web experiments.">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <nav class="nav">
-    <div class="wrap">
-      <a class="nav-name" href="./">yell0w0</a>
-      <div class="nav-links">
-        <a href="#projects">projects</a>
-        <a href="#contact">contact</a>
-        <a href="vault.html">vault</a>
-      </div>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="./"><span class="brand-mark">TM</span><span class="brand-name">Thomas McGill</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <a class="nav-pigeon" href="pigeon.html" aria-label="pigeon-cli project" title="pigeon-cli"><canvas data-pigeon="nav"></canvas></a>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
-    <div class="intro">
-      <h1>Hi, I'm yell0w0.</h1>
-      <p>I make small tools and odd little things for the terminal and the web.</p>
-    </div>
-
-    <section id="projects">
-      <h2 class="label">projects</h2>
-      <ul class="list">
-        <li>
-          <a class="row" href="pigeon.html">
-            <span>
-              <span class="row-title">pigeon-cli</span>
-              <span class="row-desc">An 8-bit pigeon that lives in the header of the pi coding agent.</span>
-            </span>
-            <span class="row-meta">TypeScript</span>
-          </a>
-        </li>
-        <li>
-          <a class="row" href="https://github.com/yell0w0/website">
-            <span>
-              <span class="row-title">this website</span>
-              <span class="row-desc">A static site with a vault you unlock by playing chess moves. Encrypted in the browser.</span>
-            </span>
-            <span class="row-meta">HTML / JS</span>
-          </a>
-        </li>
-      </ul>
+  <main>
+    <section class="hero container">
+      <p class="eyebrow"><span class="dot"></span>yell0w0 on GitHub</p>
+      <h1>Thomas McGill</h1>
+      <p class="lede">I build <strong>developer tools</strong>, <strong>terminal toys</strong> and small <strong>web experiments</strong>, with a soft spot for pixel art and things that run in the browser.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
     </section>
 
-    <section id="contact" class="contact">
-      <h2 class="label">contact</h2>
-      <p>The best way to reach me is on GitHub: <a href="https://github.com/yell0w0">github.com/yell0w0</a></p>
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Projects</p>
+            <h2 class="section-title">Selected work</h2>
+          </div>
+          <a class="btn" href="https://github.com/yell0w0">All on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="cards">
+          <a class="card" href="pigeon.html">
+            <div class="card-media">
+              <div class="perch"><canvas data-pigeon="card" aria-hidden="true"></canvas><span class="ground"></span></div>
+            </div>
+            <div class="card-body">
+              <p class="card-meta">CLI extension · TypeScript</p>
+              <h3>pigeon-cli</h3>
+              <p>A pigeon-themed harness for the pi coding agent: an animated pixel-art pigeon in the header, a seed loader and a matching theme.</p>
+              <span class="card-link">Read more <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="card" href="https://github.com/yell0w0/website">
+            <div class="card-media">
+              <div class="mini-board" aria-hidden="true">
+                <span class="b" style="left:50%;top:0">♚&#xFE0E;</span>
+                <span class="b" style="left:62.5%;top:25%">♟&#xFE0E;</span>
+                <span class="w" style="left:37.5%;top:62.5%">♞&#xFE0E;</span>
+                <span class="w" style="left:75%;top:87.5%">♔&#xFE0E;</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="card-meta">Web · Web Crypto API</p>
+              <h3>Chess Vault</h3>
+              <p>Notes encrypted in the browser and unlocked by playing a secret sequence of chess moves. PBKDF2 and AES-GCM, no server.</p>
+              <span class="card-link">View source <span class="arrow" aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-lede">Questions about a project, ideas, or something you'd like to build together. I'm happy to hear from you.</p>
+        </div>
+        <ul class="links">
+          <li><a href="https://github.com/yell0w0"><span class="k">GitHub</span><span class="v">@yell0w0 <span class="arrow" aria-hidden="true">↗</span></span></a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <a href="https://github.com/yell0w0/website">source</a>
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Thomas McGill</span>
+      <nav aria-label="Footer"><a href="https://github.com/yell0w0/website">Source</a><a href="vault.html">Vault</a></nav>
+    </div>
   </footer>
 
   <script src="assets/pigeon-frames.js"></script>

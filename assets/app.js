@@ -422,4 +422,12 @@
   }
 
   setMode('unlock');
+
+  // Say so up front when the site has no vault yet.
+  loadVaultFromSite().then(function (v) {
+    if (!v && !state.vault && state.mode === 'unlock') {
+      $('board-hint').textContent = 'No vault has been set up yet. Create one below.';
+      $('more').open = true;
+    }
+  });
 })();

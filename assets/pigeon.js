@@ -86,15 +86,14 @@
     }, 9000 + Math.random() * 11000);
   };
 
-  // Nav pigeon: idles, and cocks its head when you point at it.
-  var navCanvas = document.querySelector('canvas[data-pigeon="nav"]');
-  if (navCanvas) {
-    var nav = new Sprite(navCanvas, false);
-    nav.idle();
-    navCanvas.parentNode.addEventListener('mouseenter', function () {
-      if (!nav.playing && !reduceMotion) nav.play('curious');
+  // Small pigeons (nav bar, project cards): idle, and cock their head on hover.
+  Array.prototype.forEach.call(document.querySelectorAll('canvas[data-pigeon="nav"], canvas[data-pigeon="card"]'), function (c) {
+    var sprite = new Sprite(c, false);
+    sprite.idle();
+    (c.closest('a') || c).addEventListener('mouseenter', function () {
+      if (!sprite.playing && !reduceMotion) sprite.play('curious');
     });
-  }
+  });
 
   // Project page pigeon: flies in, idles, and responds to the buttons.
   var heroCanvas = document.querySelector('canvas[data-pigeon="hero"]');

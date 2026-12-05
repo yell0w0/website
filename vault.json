@@ -1,1 +1,0 @@
-{"format":"chess-vault","version":1,"kdf":{"name":"PBKDF2","hash":"SHA-256","iterations":600000,"salt":"cg4HfWehX5fOZpCv376xrw=="},"cipher":{"name":"AES-GCM","iv":"oCx2P9gDsAji0RdJ"},"data":"tC56p7KucapD7E23onkkNwpslnInFugheslEKxkTiSZYo3w/+vuUC1lKPYvdz+ZYiORyjAm+qfIJ1fJFVtXlyCQJcCLghBHGQk3vToW3hY/8YKbz9Jz2Xb8bcfcBEsTGw/jX3rozMw4BMA=="}
