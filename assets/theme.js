@@ -19,7 +19,7 @@
   }
   function apply(theme) {
     root.setAttribute('data-theme', theme);
-    var bg = theme === 'light' ? '#fafafa' : '#09090b';
+    var bg = '#1e2028'; // browser bar matches the grey top bar in both themes
     var metas = document.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', bg);
     updateButtons();
