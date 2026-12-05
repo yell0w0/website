@@ -1,7 +1,9 @@
 # my-website
 
-A static website with a private area that unlocks by playing a secret
-sequence of moves on a chessboard.
+A minimal personal site: projects, contact, a page for
+[pigeon-cli](https://github.com/yell0w0/pigeon-cli), and a private **vault**
+(`vault.html`) that unlocks by playing a secret sequence of moves on a
+chessboard.
 
 There is no server and no login database. The private content is stored
 **encrypted** in `vault.json`, and your moves are the key. Your browser does
@@ -14,7 +16,7 @@ all the work, so the site can be hosted anywhere that serves static files
 
 ### First time: create your vault
 
-1. Open the site, then **More options → Create a new vault**.
+1. Open the **vault** page, then **More options → Create a new vault**.
 2. Play your secret moves (at least 6; 8 or more is better), then press **Next**.
 3. Play the same moves again to confirm.
 4. Write your notes, add any files, and press **Encrypt & download vault.json**.
@@ -43,7 +45,7 @@ Run this in the repository folder:
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. If you open `index.html` by double-clicking
+Then open <http://localhost:8000/vault.html>. If you open `index.html` by double-clicking
 it, the page can't fetch `vault.json` on its own. Use **More options → Open a
 vault file…** instead.
 
@@ -86,7 +88,11 @@ touches your secrets.
 
 | File | What it does |
 |---|---|
-| `index.html` | The page: public intro, chessboard, content view, editor |
+| `index.html` | Landing page: intro, projects, contact |
+| `pigeon.html` | pigeon-cli project page |
+| `vault.html` | The vault: chessboard, content view, editor |
+| `assets/pigeon.js` | Draws and animates the pixel pigeon |
+| `assets/pigeon-frames.js` | Pigeon frames, generated from pigeon-cli's `sprite.ts` |
 | `assets/board.js` | Clickable board; records moves |
 | `assets/vault-crypto.js` | Key derivation, encryption, decryption |
 | `assets/markdown.js` | Small, safe Markdown renderer for your notes |

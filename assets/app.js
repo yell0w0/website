@@ -83,7 +83,7 @@
     $('cancel-btn').hidden = mode === 'unlock';
     $('more').hidden = mode !== 'unlock';
     if (mode === 'unlock') {
-      title.textContent = 'Private area';
+      title.textContent = 'Vault';
       hint.textContent = 'Play your secret moves, then press Unlock.';
       primary.textContent = 'Unlock';
     } else if (mode === 'set1') {
