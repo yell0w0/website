@@ -13,14 +13,10 @@
   if (!P) return;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The pigeon's outline is near-black; on a dark page, lift it so it shows.
-  var darkQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-  var DARK_OUTLINE = '#5b6274';
-  function colour(ch) {
-    var theme = document.documentElement.getAttribute('data-theme');
-    var dark = theme ? theme === 'dark' : !!(darkQuery && darkQuery.matches);
-    return ch === 'K' && dark ? DARK_OUTLINE : P.palette[ch];
-  }
+  // The pigeon always sits on pigeon-cli's dark grey (#1e2028), where its
+  // near-black outline would vanish, so the outline is lifted a little.
+  var OUTLINE = '#5b6274';
+  function colour(ch) { return ch === 'K' ? OUTLINE : P.palette[ch]; }
 
   var IDLE = ['blink', 'glance', 'bob', 'peck', 'ruffle', 'curious', 'look', 'stare', 'blink', 'peck'];
 
@@ -33,10 +29,6 @@
     this.idleTimer = null;
     this.playing = false;
     this.draw(P.still);
-    var self = this;
-    if (darkQuery && darkQuery.addEventListener) {
-      darkQuery.addEventListener('change', function () { if (!self.playing) self.draw(P.still); });
-    }
   }
 
   Sprite.prototype.draw = function (frameIndex) {

@@ -92,6 +92,7 @@ touches your secrets.
 | `pigeon.html` | pigeon-cli project page |
 | `vault.html` | The vault: chessboard, content view, editor |
 | `assets/pigeon.js` | Draws and animates the pixel pigeon |
+| `assets/theme.js` | Light/dark toggle; remembers your choice, else follows your device |
 | `assets/pigeon-frames.js` | Pigeon frames, generated from pigeon-cli's `sprite.ts` |
 | `assets/board.js` | Clickable board; records moves |
 | `assets/vault-crypto.js` | Key derivation, encryption, decryption |
