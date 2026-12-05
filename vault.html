@@ -3,29 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>vault</title>
+  <title>Vault · Thomas McGill</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <nav class="nav">
-    <div class="wrap">
-      <a class="nav-name" href="./">yell0w0</a>
-      <div class="nav-links">
-        <a href="./#projects">projects</a>
-        <a href="./#contact">contact</a>
-        <a href="vault.html" aria-current="page">vault</a>
-      </div>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="./"><span class="brand-mark">TM</span><span class="brand-name">Thomas McGill</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="./#projects">Projects</a>
+        <a href="./#contact">Contact</a>
+      </nav>
       <a class="nav-pigeon" href="pigeon.html" aria-label="pigeon-cli project" title="pigeon-cli"><canvas data-pigeon="nav"></canvas></a>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
-    <!-- 1. The chessboard: used to unlock, and to set a new position -->
-    <section id="lock-view" style="margin-top:0">
-      <div class="toolbar"><h1 id="board-title">Vault</h1></div>
+  <main class="container narrow">
+    <div class="vault-head">
+      <h1 id="board-title">Vault</h1>
       <p id="board-hint" class="hint">Play your secret moves, then press Unlock.</p>
+    </div>
 
+    <!-- 1. The chessboard: used to unlock, and to set a new position -->
+    <section id="lock-view" class="panel">
       <div id="board" class="board" aria-label="Chessboard"></div>
       <p id="move-count" class="move-count" aria-live="polite">No moves yet</p>
 
@@ -49,9 +57,9 @@
     </section>
 
     <!-- 2. The decrypted content -->
-    <section id="content-view" style="margin-top:0" hidden>
+    <section id="content-view" class="panel" hidden>
       <div class="toolbar">
-        <h1>Vault</h1>
+        <h2>Your notes</h2>
         <div class="toolbar-buttons">
           <button type="button" id="edit-btn">Edit</button>
           <button type="button" id="lock-btn" class="primary">Lock</button>
@@ -60,25 +68,25 @@
       <div id="save-notice" class="notice" hidden></div>
       <article id="notes" class="notes"></article>
       <div id="attachments-wrap" hidden>
-        <h2 class="label" style="margin-top:32px">files</h2>
+        <p class="files-label">Files</p>
         <ul id="attachments" class="attachments"></ul>
       </div>
       <p id="updated" class="hint small"></p>
     </section>
 
     <!-- 3. The editor -->
-    <section id="edit-view" style="margin-top:0" hidden>
-      <div class="toolbar"><h1>Edit vault</h1></div>
+    <section id="edit-view" class="panel" hidden>
+      <div class="toolbar"><h2>Edit vault</h2></div>
       <p id="edit-notice" class="notice" hidden></p>
 
       <label for="notes-input" class="field-label">Notes <span class="hint small">(Markdown: # heading, **bold**, *italic*, - lists, [link](https://…), `code`)</span></label>
       <textarea id="notes-input" rows="14" spellcheck="true"></textarea>
 
-      <div class="field-label">Files</div>
+      <p class="files-label">Files</p>
       <ul id="edit-files" class="attachments"></ul>
       <button type="button" id="add-files-btn">Add files…</button>
       <input type="file" id="add-files-input" multiple hidden>
-      <p id="size-info" class="hint small"></p>
+      <p id="size-info" class="hint small" style="margin-top:10px"></p>
 
       <div class="controls end">
         <button type="button" id="change-pos-btn">Change position</button>
@@ -87,10 +95,15 @@
       </div>
       <p id="edit-status" class="status" role="status"></p>
     </section>
+
+    <p class="hint small" style="margin:24px 0 64px">Everything here is encrypted. Your browser decrypts it locally; nothing is sent anywhere.</p>
   </main>
 
-  <footer class="wrap">
-    Everything here is encrypted. Your browser decrypts it locally; nothing is sent anywhere.
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Thomas McGill</span>
+      <nav aria-label="Footer"><a href="https://github.com/yell0w0/website">Source</a><a href="./">Home</a></nav>
+    </div>
   </footer>
 
   <script src="assets/pigeon-frames.js"></script>

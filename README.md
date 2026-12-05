@@ -1,6 +1,6 @@
-# my-website
+# Thomas McGill: personal site
 
-A minimal personal site: projects, contact, a page for
+Personal site: projects, contact, a page for
 [pigeon-cli](https://github.com/yell0w0/pigeon-cli), and a private **vault**
 (`vault.html`) that unlocks by playing a secret sequence of moves on a
 chessboard.
